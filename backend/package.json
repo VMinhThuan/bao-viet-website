@@ -1,0 +1,19 @@
+{
+  "name": "backend",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^3",
+    "compression": "latest",
+    "dotenv": "latest",
+    "express": "^5",
+    "express-rate-limit": "^8",
+    "helmet": "^8",
+    "mongoose": "^9.13.6",
+    "multer": "^2",
+    "nodemailer": "latest",
+    "pino": "^9",
+    "sharp": "^0.35.6",
+    "zod": "^4"
+  }
+}

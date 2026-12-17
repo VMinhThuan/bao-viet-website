@@ -1,0 +1,168 @@
+.admin {
+  background: #f6f8fa;
+  min-height: 100dvh;
+  font-size: 14px;
+}
+.admin aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 248px;
+  overflow: auto;
+  background: white;
+  padding: 20px 12px;
+  border-right: 1px solid var(--line);
+  z-index: 5;
+}
+.admin aside .brand {
+  margin: 0 12px 18px;
+}
+.admin aside a:not(.brand),
+.admin aside button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.admin aside a:hover,
+.selected,
+.badge {
+  background: #e7f3ed;
+  color: var(--green);
+}
+.admin main {
+  margin-left: 248px;
+  padding: 0 3% 60px;
+}
+.adminbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 24px 0;
+}
+.adminbar button {
+  display: none;
+}
+.admin h1 {
+  font-size: 26px;
+}
+.adminbar a {
+  margin-left: auto;
+}
+.admin .panel {
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #edf5ef;
+}
+.login .panel {
+  width: min(92%, 460px);
+  padding: 36px;
+}
+.admin form h1,
+.admin form .btn {
+  margin: 18px 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 18px;
+}
+.stats strong {
+  display: block;
+  font-size: 28px;
+  color: var(--green);
+}
+.admin .filters {
+  align-items: end;
+}
+.admin .btn {
+  font-size: 14px;
+  min-height: 46px;
+  border-radius: 12px;
+  margin: 7px 0;
+}
+.admin .filters select {
+  max-width: 240px;
+}
+.admin .filters .btn {
+  margin: 7px 0;
+}
+.scrolltable {
+  overflow: auto;
+}
+.admin table {
+  width: 100%;
+  text-align: left;
+  margin: 20px 0;
+  white-space: nowrap;
+}
+.admin th,
+.admin td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.admin th {
+  background: #f6f8fa;
+}
+.admin td img {
+  float: left;
+  width: 64px;
+  margin-right: 10px;
+}
+.admin td div {
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin: 4px;
+}
+.admin summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 14px 0;
+}
+.admin .actions button {
+  min-height: 44px;
+}
+@media (max-width: 960px) {
+  .admin aside {
+    display: none;
+    top: 74px;
+  }
+  .admin aside.visible {
+    display: block;
+  }
+  .admin main {
+    margin: 0 2%;
+  }
+  .adminbar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: #f6f8fa;
+  }
+  .adminbar button {
+    display: block;
+  }
+  .admin h1 {
+    font-size: 20px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin .panel {
+    padding: 16px;
+  }
+}

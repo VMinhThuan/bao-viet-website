@@ -1,0 +1,37 @@
+{
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run build && tsx watch backend/src/server.ts",
+    "start": "node backend/dist/server.js",
+    "build": "npm run build -w frontend && tsc -p backend",
+    "test": "node --import tsx --test backend/tests/*.ts",
+    "lint": "eslint frontend/src backend/src",
+    "typecheck": "tsc -p frontend && tsc -p backend --noEmit",
+    "seed": "tsx backend/src/seed.ts",
+    "create-admin": "tsx backend/src/create-admin.ts",
+    "qa": "node qa.mjs"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

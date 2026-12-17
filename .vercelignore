@@ -1,0 +1,10 @@
+.data
+.env*
+**/.env*
+.taste-skill
+uploads
+*.zip
+docs
+**/node_modules
+**/dist
+frontend/ssr
