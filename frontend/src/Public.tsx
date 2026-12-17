@@ -595,7 +595,15 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
                           />
                           <div>
                             <h3>
-                              {a.slug.endsWith("ban-ngay") ? <Sun /> : <HouseHeart />}
+                              {a.slug.endsWith("ban-ngay") ? (
+                                <Sun />
+                              ) : a.slug.includes("benh-vien") ? (
+                                <ShieldCheck />
+                              ) : a.slug.includes("theo-gio") ? (
+                                <Clock3 />
+                              ) : (
+                                <HouseHeart />
+                              )}
                               {a.title}
                             </h3>
                             <p>{a.excerpt}</p>

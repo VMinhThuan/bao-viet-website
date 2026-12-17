@@ -62,7 +62,7 @@ await mongoose.connection.collection('users').insertOne({email:editor,passwordHa
 assert.ok((await login(editor)).ok())
 for(const path of ['leads','dashboard','settings'])assert.equal((await api.get(route(path))).status(),403,path)
 assert.equal((await api.delete(route('posts/'+post._id),{headers})).status(),403)
-assert.equal((await get('admin/posts')).length,1)
+assert.equal((await get('admin/posts')).length,d.posts.length+1)
 assert.equal((await api.post('/api/v1/auth/change-password',{headers,data:{old:env.ADMIN_PASSWORD,password:randomBytes(18).toString('hex')}})).status(),200)
 assert.equal((await api.get('/api/v1/auth/me')).status(),401)
 const p=await ctx.newPage()
