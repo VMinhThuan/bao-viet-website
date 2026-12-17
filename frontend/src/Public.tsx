@@ -974,7 +974,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
               {s.socialUrl && <a href={s.socialUrl}>Mạng xã hội</a>}
             </div>
           </div>
-          © {new Date().getFullYear()} {s.title} · Hình ảnh minh họa bằng AI
+          © {new Date().getFullYear()} {s.title} · Công ty TNHH Dịch Vụ Bảo Việt
         </div>
       </footer>
     </>

@@ -632,14 +632,31 @@ footer {
   margin: auto;
 }
 .tasks,
-article,
 .contacts {
   padding: 48px 0;
 }
-article {
-  margin: auto;
-  width: min(88%, 760px);
+.rich-section {
+  padding: 48px 0;
+}
+.rich-card {
+  width: 100%;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 42px;
   overflow-wrap: anywhere;
+}
+.rich-card > :first-child {
+  margin-top: 0;
+}
+.rich-card > :last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .rich-card {
+    padding: 24px 20px;
+  }
 }
 article h2 {
   margin-top: 36px;
@@ -1036,8 +1053,9 @@ main:focus{outline:none;box-shadow:none}
 .faq-layout .over{margin-top:12px}
 .faq-layout>div:last-child{border-top:1px solid var(--line)}
 .split>img{object-fit:cover;aspect-ratio:3/2}
-.tasks, main:has(.tasks) article,.intro:not(:has(.split)) .wrap:has(img){max-width:760px}
-.tasks+article{padding-top:0}
+.intro:not(:has(.split)) .wrap:has(img){max-width:760px}
+.tasks{padding-bottom:16px}
+.tasks+.rich-section{padding-top:16px}
 main>.wrap:has(h1) .btn{margin-top:24px}
 .cards:has(>.card:only-child){grid-template-columns:1fr}
 .cards>.card:only-child{display:grid;grid-template-columns:1fr 1fr;align-items:center}
