@@ -17,3 +17,5 @@ uploads
 *.log
 coverage/
 *.tsbuildinfo
+
+evidence/

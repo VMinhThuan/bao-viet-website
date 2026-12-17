@@ -101,17 +101,26 @@ function Header({ d, p }: { d: Site; p: string }) {
           </a>
         </div>
       </div>
-      <header
+      <header onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             set("");
+            if(open)e.currentTarget.querySelector<HTMLButtonElement>(".hamb")?.focus()
             toggle(false);
           }
         }}
       >
         <div className="wrap flex items-center justify-between">
           <Brand />
-          <nav className={open ? "open" : ""}>
+          <button
+            className="hamb" aria-controls="navigation"
+            aria-expanded={open}
+            aria-label={open ? "Đóng menu" : "Mở menu"}
+            onClick={() => toggle(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+          <nav id="navigation" aria-label="Điều hướng chính" className={open ? "open" : ""}>
             {nav.map(([url, name]) => {
               const list =
                 url === "/dich-vu"
@@ -131,7 +140,7 @@ function Header({ d, p }: { d: Site; p: string }) {
                     if (!e.currentTarget.contains(e.relatedTarget)) set("");
                   }}
                 >
-                  <a href={url}>{name}</a>
+                  <a href={url} aria-current={p===url?"page":undefined}>{name}</a>
                   {!!list.length && (
                     <>
                       <button
@@ -159,14 +168,6 @@ function Header({ d, p }: { d: Site; p: string }) {
           <div className="header-action" onClick={() => toggle(false)}>
             <CTA />
           </div>
-          <button
-            className="hamb"
-            aria-expanded={open}
-            aria-label={open ? "Đóng menu" : "Mở menu"}
-            onClick={() => toggle(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
         </div>
       </header>
       <aside className={scroll ? "floating shown" : "floating"}>
@@ -195,19 +196,6 @@ function Home({ x }: { x: Row }) {
   const split = x.title.indexOf(",") + 1;
   return (
     <section className="hero" data-enter="">
-      <div className="photo">
-        <img
-          src={x.thumbnail || "/images/home1440.webp"}
-          srcSet={
-            x.thumbnail === "/images/home1440.webp"
-              ? "/images/home768.webp 768w, /images/home1440.webp 1440w"
-              : undefined
-          }
-          sizes="(max-width:760px) 100vw,55vw"
-          fetchPriority="high"
-          alt="Người chăm sóc trò chuyện cùng bà tại nhà"
-        />
-      </div>
       <div className="wrap">
         <div className={x.title.length > 40 ? "copy longer" : "copy"}>
           <div className="over">
@@ -239,6 +227,19 @@ function Home({ x }: { x: Row }) {
             </span>
           </div>
         </div>
+      <div className="photo">
+        <img
+          src={x.thumbnail || "/images/home1440.webp"}
+          srcSet={
+            x.thumbnail === "/images/home1440.webp"
+              ? "/images/home768.webp 768w, /images/home1440.webp 1440w"
+              : undefined
+          }
+          sizes="(max-width:760px) 100vw,(max-width:910px) 92vw, 48vw"
+          fetchPriority="high"
+          alt="Người chăm sóc trò chuyện cùng bà tại nhà"
+        />
+      </div>
       </div>
     </section>
   );
@@ -262,12 +263,13 @@ const formSchema = z.object({
   consentAccepted: z.boolean().refine(Boolean, "Cần đồng ý để gửi yêu cầu"),
   website: z.string(),
 });
-function Consult({ d, x }: { d: Site; x?: Row }) {
+function Consult({ d, x, selection }: { d: Site; x?: Row; selection?: {id:string} }) {
   const {
-    register,
+    register,setValue,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(formSchema) });
+  useEffect(()=>{if(selection)setValue("serviceId",selection.id,{shouldValidate:true})},[selection,setValue])
   const [sent, done] = useState(false),
     [error, set] = useState("");
   const submit = handleSubmit(async (data) => {
@@ -295,7 +297,7 @@ function Consult({ d, x }: { d: Site; x?: Row }) {
     <section className="dark" id="tu-van">
       <div className="wrap split">
         <div>
-          <h2>Đăng ký tư vấn</h2>
+          <h2>Đăng ký tư vấn chăm sóc tại nhà</h2>
           <p>
             Chia sẻ nhu cầu của gia đình để Bảo Việt liên hệ và cùng bạn chọn
             hình thức chăm sóc phù hợp.
@@ -331,7 +333,8 @@ function Consult({ d, x }: { d: Site; x?: Row }) {
             <p>Bảo Việt sẽ liên hệ qua số điện thoại bạn đã cung cấp.</p>
           </div>
         ) : (
-          <form className="panel fields" onSubmit={submit} noValidate>
+          <form className="panel fields" onSubmit={submit} noValidate aria-busy={isSubmitting}>
+             <span className="sr-only" role="status">{isSubmitting?"Đang gửi yêu cầu":Object.keys(errors).length?"Vui lòng kiểm tra lại thông tin đã nhập":""}</span>
             <label>
               Họ và tên
               <input autoComplete="name" {...register("fullName")} />
@@ -438,7 +441,7 @@ function Blog({ d, x, list }: { d: Site; x: Row; list: boolean }) {
         ) : (
           <Title label="Kiến thức">Bài viết về chăm sóc tại nhà</Title>
         )}
-        <div className="tiles">
+        <div className="tiles articles">
           {posts.slice(page * 6, page * 6 + (list ? 6 : 3)).map((a) => (
             <a className="card" href={href(a)} key={a.slug}>
               {a.thumbnail && (
@@ -504,6 +507,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
     about = p === "/gioi-thieu",
     listing = p === "/kien-thuc" || x?.kind === "categories",
     post = x?.kind === "posts";
+  const [selection,choose]=useState<{id:string}>()
   const [faq, set] = useState("");
   const group = nav.find(([u]) => u !== "/" && p.startsWith(u + "/"));
   const family = d.blocks.find((a) => a.slug === "gia-dinh"),
@@ -512,7 +516,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
   return (
     <>
       <Header d={d} p={p} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         {!x ? (
           <section className="wrap">
             <h1>Không tìm thấy trang</h1>
@@ -582,7 +586,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
                         : "Giải pháp chăm sóc phù hợp với gia đình bạn"}
                     </Title>
                     <div className="cards">
-                      {services.map((a, i) => (
+                      {services.map((a) => (
                         <a href={href(a)} key={a.slug} className="card">
                           <img
                             loading="lazy"
@@ -591,7 +595,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
                           />
                           <div>
                             <h3>
-                              {i ? <Sun /> : <HouseHeart />}
+                              {a.slug.endsWith("ban-ngay") ? <Sun /> : <HouseHeart />}
                               {a.title}
                             </h3>
                             <p>{a.excerpt}</p>
@@ -607,7 +611,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
                 </section>
               )}
             {(home || about) && family && (
-              <section className="cream">
+              <section className="cream story">
                 <div className="wrap split">
                   <img
                     width="762"
@@ -640,7 +644,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
             )}
             {(home || service || local || about || p === "/dich-vu") &&
               !!steps.length && (
-                <section>
+                <section className="process">
                   <div className="wrap">
                     <Title label="Quy trình">
                       {steps.length === 4 ? "Bốn bước" : "Các bước"} để bắt đầu
@@ -675,7 +679,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
                             {y?.excerpt}
                           </div>
                           <strong>{price(y)}</strong>
-                          <a className="btn" href="#tu-van">
+                          <a className="btn" href="#tu-van" onClick={()=>choose({id:a._id})}>
                             Nhận tư vấn chi phí
                           </a>
                         </div>
@@ -691,7 +695,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
             {(home || p === "/khu-vuc") && (
               <section>
                 <div className="wrap">
-                  <Title label="Khu vực phục vụ">Gia đình bạn ở đâu?</Title>
+                  <Title label="Địa bàn phục vụ">Khu vực chăm sóc tại nhà</Title>
                   <div className="tiles">
                     {d.locations.map((a) => (
                       <a className="place" key={a.slug} href={href(a)}>
@@ -726,14 +730,12 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
             {(home || service || local || p === "/bang-gia") &&
               !!questions(d, x).length && (
                 <section>
-                  <div className="wrap split">
+                  <div className="wrap split faq-layout">
                     <div>
                       <div className="over">Giải đáp</div>
-                      <h2>Câu hỏi thường gặp</h2>
+                      <h2>Câu hỏi về dịch vụ chăm sóc</h2>
                       <p>Bạn có câu hỏi riêng về trường hợp của gia đình?</p>
-                      <a href={s.zaloUrl}>
-                        <b>Nhắn tin qua Zalo →</b>
-                      </a>
+                      <a className="btn outlineBtn" href={s.zaloUrl}>Nhắn tin qua Zalo <ArrowRight/></a>
                     </div>
                     <div>
                       {questions(d, x).map((a) => (
@@ -773,8 +775,8 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
             )}
           </>
         )}
+      <Consult d={d} x={x} selection={selection} />
       </main>
-      <Consult d={d} x={x} />
       <footer>
         <div className="wrap">
           <div className="foot">

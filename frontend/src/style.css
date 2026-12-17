@@ -5,6 +5,7 @@
 @import "@fontsource/be-vietnam-pro/700.css";
 @import "@fontsource/lora/500-italic.css";
 :root {
+  --gutter:clamp(20px,2.2vw,32px); --curve: 24% 24px 24px 24px; --section: clamp(64px,6vw,96px);
   --green: #145547;
   --hover: #10483c;
   --light: #dcece2;
@@ -35,7 +36,7 @@ svg {
 }
 a,
 button {
-  transition: 0.2s;
+  transition: color .2s, background-color .2s, transform .2s;
   cursor: pointer;
 }
 a:hover,
@@ -72,7 +73,7 @@ button:disabled {
 }
 .top .wrap {
   height: 38px;
-  gap: 28px;
+  gap: var(--gutter);
 }
 .top a,
 .top span,
@@ -258,7 +259,7 @@ header .btn {
   transform: translateY(-3px);
 }
 section {
-  padding: 82px 0;
+  padding: var(--section) 0;
 }
 .cream,
 .hero {
@@ -270,40 +271,18 @@ section {
   padding: 0;
   background: #faf8f1;
 }
-.hero .wrap {
-  min-height: clamp(520px, 40.8vw, 680px);
-  display: flex;
-  align-items: center;
+ .hero .wrap {
+ min-height:calc(100svh - 124px);
+ padding-block:clamp(44px,7svh,88px);
+ display:grid;
+ grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+ gap:var(--gutter);
+ align-items:center;
 }
-.copy {
-  position: relative;
-  width: 50%;
-  padding: 56px 0;
-  animation: appear 0.25s ease-out;
-}
-.photo,
-.photo:before,
-.photo img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 52%;
-  height: 100%;
-  border-radius: 22% 0 0 22% / 54% 0 0 54%;
-}
-.photo:before {
-  content: "";
-  right: 10px;
-  width: 100%;
-  border-left: 2px solid #d4af72;
-  transform: rotate(4deg);
-  transform-origin: 40% 55%;
-}
-.photo img {
-  width: 100%;
-  object-fit: cover;
-  object-position: 52% 40%;
-}
+.copy {position:relative;animation:appear .24s ease-out}
+.photo{position:relative;isolation:isolate}
+.photo:before{content:"";position:absolute;inset:12px 12px -12px -12px;border:1px solid var(--gold);border-radius:var(--curve);z-index:-1}
+.photo img {width:100%;height:clamp(420px,68svh,660px);max-height:48vw;object-fit:cover;object-position:51% center;border-radius:var(--curve)}
 .over {
   font-size: 13px;
   font-weight: 600;
@@ -334,7 +313,7 @@ h1 {
   font-size: clamp(40px, 4.15vw, 60px);
 }
 .copy h1 {
-  font-size: clamp(42px, 4.12vw, 60px);
+  font-size: clamp(42px, 4.05vw, 60px);
   line-height: 1.2;
   letter-spacing: -0.054em;
 }
@@ -350,7 +329,7 @@ em {
 }
 .copy em {
   display: block;
-  white-space: nowrap;
+  overflow-wrap:anywhere;
   font-size: 1.015em;
   margin-top: 4px;
 }
@@ -404,7 +383,7 @@ h3 {
   background: var(--gold);
 }
 #dich-vu {
-  padding-top: 68px;
+  padding-top: var(--section);
 }
 .cards,
 .tiles,
@@ -413,12 +392,12 @@ h3 {
 .fields,
 .foot {
   display: grid;
-  gap: 28px;
+  gap: var(--gutter);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .tiles {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: var(--gutter);
 }
 .steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -481,7 +460,7 @@ h3 {
   margin-left: auto;
 }
 .split {
-  gap: 7%;
+  gap: var(--gutter);
   align-items: center;
 }
 .split > img,
@@ -548,7 +527,7 @@ article img {
   font-weight: 500;
 }
 .faq svg {
-  transition: 0.2s;
+  transition: color .2s, background-color .2s, transform .2s;
 }
 .faq [aria-expanded="true"] svg {
   transform: rotate(45deg);
@@ -721,7 +700,7 @@ article ul {
   }
 }
 @media (max-width: 1100px) {
-  .hamb {
+ .hamb {order:3;
     display: grid;
     place-items: center;
     width: 44px;
@@ -789,9 +768,7 @@ article ul {
   .features span + span {
     padding-left: 12px;
   }
-  .photo {
-    width: 50%;
-  }
+  .hero .wrap{min-height:calc(100svh - 112px)}
   .foot,
   .steps,
   .tiles {
@@ -802,7 +779,7 @@ article ul {
   }
   .dark .split {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: var(--gutter);
   }
 }
 @media (max-width: 910px) {
@@ -831,9 +808,7 @@ article ul {
   .features svg {
     width: 19px;
   }
-  .hero .wrap {
-    min-height: 460px;
-  }
+
   .split {
     gap: 26px;
   }
@@ -884,17 +859,8 @@ article ul {
   .hamb {
     margin: 0 -9px 0 4px;
   }
-  .hero {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .hero .wrap {
-    min-height: auto;
-  }
-  .copy {
-    padding: 36px 0 26px;
-    width: 100%;
-  }
+ .hero .wrap{min-height:calc(100svh - 134px - env(safe-area-inset-bottom));padding:32px 0 24px;grid-template-columns:100%;gap:24px;grid-template-rows:auto 1fr}
+ .copy{width:100%}
   .copy .over {
     font-size: clamp(9px, 2.7vw, 12px);
     letter-spacing: 1px;
@@ -932,19 +898,9 @@ article ul {
   .features span {
     gap: 6px;
   }
-  .photo {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1.42;
-    height: auto;
-    border-radius: 0;
-  }
-  .photo img {
-    border-radius: 0;
-  }
-  .photo:before {
-    display: none;
-  }
+  .photo {align-self:stretch;min-height: min(58vw,320px)}
+ .photo img{position:absolute;inset:0;height:100%;max-height:none;border-radius:44px 18px 18px 18px}
+ .photo:before{inset:6px 6px -6px -6px;border-radius:44px 18px 18px 18px}
   section,
   #dich-vu {
     padding: 48px 0;
@@ -1071,4 +1027,79 @@ article ul {
     animation: none !important;
     transition: none !important;
   }
+}
+
+:where(h1,h2,h3,p,a,article,blockquote){overflow-wrap:anywhere}
+:focus-visible{transition:none}
+main:focus{outline:none;box-shadow:none}
+.faq-layout{align-items:start}
+.faq-layout .over{margin-top:12px}
+.faq-layout>div:last-child{border-top:1px solid var(--line)}
+.split>img{object-fit:cover;aspect-ratio:3/2}
+.tasks, main:has(.tasks) article,.intro:not(:has(.split)) .wrap:has(img){max-width:760px}
+.tasks+article{padding-top:0}
+main>.wrap:has(h1) .btn{margin-top:24px}
+.cards:has(>.card:only-child){grid-template-columns:1fr}
+.cards>.card:only-child{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.cards>.card:only-child img{height:100%;aspect-ratio:1.55}
+.title{max-width:100%}
+.intro .wrap:not(.split) p{margin-bottom:0}
+.intro .wrap:not(.split) img{margin-top:28px}
+.articles .card h3{margin-top:12px}
+.article-link,.actions button,.crumb a,.contacts a,.dark a{min-height:44px;display:inline-flex;align-items:center}
+.dark a.hot{display:flex}
+.dark .panel a.underline{display:inline;color:var(--green)}
+article a{overflow-wrap:anywhere}
+article pre{overflow:auto}
+blockquote{max-width:720px;margin:auto;white-space:pre-line}
+blockquote b{display:block;margin-top:12px}
+@media(min-width:761px){
+ .wrap{width:min(calc(100% - 144px),1280px)}
+ .intro h1{font-size:clamp(36px,3.7vw,54px)}
+ .steps h3{min-height:2.6em;align-items:flex-start}
+ .steps p{margin-top:8px}
+ .hero .features{flex-wrap:wrap}
+ .story .wrap{align-items:start}
+ .story .wrap>img{height:100%;max-height:550px}
+ .story h2{max-width:21ch}
+ .intro:not(:has(.split)) .wrap:not(:has(img)) h1{max-width:920px}
+}
+@media(min-width:1101px) and (max-width:1220px){
+ nav{gap:10px;font-size:13px}
+ header .btn{padding-inline:12px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .wrap{width:calc(100% - 96px)}
+ .shown{right:4px}
+ .floating a{width:40px;height:40px}
+ .copy h1{font-size:4.1vw}
+ .copy .over{font-size:10px}
+ .hero .wrap{gap:24px}
+ .copy p{width:100%}
+ .cards .card>div{padding:20px}
+ .pricing{display:grid;grid-template-columns:1fr 1fr}
+ .pricing .btn{grid-column:2;justify-self:start}
+}
+@media(min-width:761px) and (max-width:910px) and (orientation:portrait){
+ .hero .wrap{grid-template-columns:1fr;gap:32px;padding:40px 0 44px;align-content:center}
+ .copy h1{font-size:46px}
+ .copy p{max-width:590px}
+ .features{font-size:15px}
+ .copy .over{font-size:13px}
+ .copy .btn{font-size:16px;padding:12px 22px}
+ .photo img{height:clamp(350px,39svh,500px);max-height:60vw;object-position:50% 34%}
+}
+@media(max-width:760px){
+ .cards>.card:only-child{display:flex;align-items:stretch}
+ .cards>.card:only-child img{height:auto}
+ .filters label{width:100%}
+ .over{flex-wrap:wrap}
+ .features{flex-wrap:wrap}
+ .hero .copy .over{font-size:clamp(10px,2.9vw,13px)}
+ .hero .copy .btn{font-size:clamp(13px,3.6vw,16px)}
+ .intro .wrap .crumb{margin-bottom:12px}
+ .faq-layout .over{margin-top:0}
+ .floating a:nth-child(4){right:2px;width:40px;height:40px}
+ .hero .copy h1{font-size:clamp(29px,9.05vw,42px)}
+ .photo{max-height:64vw}
 }

@@ -19,7 +19,7 @@ async function add(
     await Item.findOneAndUpdate(
       { kind, slug },
       { $setOnInsert: { ...row, publishedAt: new Date() } },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: "after" },
     )
   ).id;
 }

@@ -308,6 +308,15 @@ api.post("/admin/leads/:id/retry", async (q, r) => {
   await notify(key);
   ok(r, await Lead.findById(key));
 });
+const corePages = [
+  "dich-vu",
+  "bang-gia",
+  "khu-vuc",
+  "kien-thuc",
+  "gioi-thieu",
+  "lien-he",
+  "chinh-sach-bao-mat",
+];
 api.all("/admin/:kind{/:id}", async (q, r) => {
   const kind = z.enum([...kinds, "leads"]).parse(q.params.kind),
     key = q.params.id ? id.parse(q.params.id) : null,
@@ -359,6 +368,8 @@ api.all("/admin/:kind{/:id}", async (q, r) => {
   if (key && !old) return fail(r, 404);
   if (old && q.method === "GET") return ok(r, old);
   if (old && q.method === "DELETE" && kind !== "settings") {
+    if (kind === "pages" && corePages.includes(old.get("slug")))
+      return fail(r, 409, "Trang hệ thống không thể xóa");
     if (!isLead) {
       const refs = [{ serviceId: key }, { locationId: key }];
       if (
@@ -426,6 +437,13 @@ api.all("/admin/:kind{/:id}", async (q, r) => {
             (!data.maximumPrice || data.maximumPrice < data.minimumPrice)))))
   )
     return fail(r, 400, "Vui lòng kiểm tra dịch vụ và mức giá");
+  if (
+    kind === "pages" &&
+    old &&
+    corePages.includes(old.get("slug")) &&
+    (data.status !== "published" || data.slug !== old.get("slug"))
+  )
+    return fail(r, 409, "Trang hệ thống cần được giữ công khai");
   if (
     kind === "pages" &&
     ["admin", "api", "uploads", "assets", "health"].some((p) =>
