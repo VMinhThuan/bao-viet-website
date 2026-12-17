@@ -1103,3 +1103,36 @@ blockquote b{display:block;margin-top:12px}
  .hero .copy h1{font-size:clamp(29px,9.05vw,42px)}
  .photo{max-height:64vw}
 }
+.card{overflow:hidden;transition:transform .28s ease,box-shadow .28s ease}
+.card img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #14554714}
+.card:hover img{transform:scale(1.03)}
+.place{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.place:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 10px 24px #14554710}
+.intro .wrap{animation:appear .35s ease-out}
+.anim-ready main section:not(.hero):not(.intro){opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.anim-ready main section:not(.hero):not(.intro).in{opacity:1;transform:none}
+.carousel-shell{max-width:860px;margin:0 auto}
+.carousel-viewport{overflow:hidden;border-radius:20px}
+.carousel-track{display:flex;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+.carousel-slide{flex:0 0 100%;min-width:0;padding:4px}
+.review-card{max-width:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 38px;box-shadow:0 10px 28px #1455470a}
+.review-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.review-stars{display:inline-flex;gap:4px;color:var(--gold)}
+.review-stars svg{width:18px;height:18px;fill:currentColor}
+.review-quote-icon{width:28px;height:28px;color:#d4af7280}
+.review-text{font-size:18px;line-height:1.75;color:var(--ink);margin:0 0 24px}
+.review-author{display:flex;align-items:center;gap:14px}
+.review-author img{border-radius:50%;object-fit:cover;width:48px;height:48px}
+.review-author b{margin:0;color:var(--green);font-size:16px}
+.review-author span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+.carousel-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);display:grid;place-items:center;transition:background-color .2s,color .2s,border-color .2s}
+.carousel-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.carousel-dots{display:flex;align-items:center;gap:6px}
+.carousel-dots .dot{width:10px;height:10px;min-width:10px;min-height:10px;padding:0;border-radius:99px;background:#14554733;border:0;transition:width .25s ease,background-color .25s ease}
+.carousel-dots .dot.active{width:26px;background:var(--green)}
+@media(max-width:760px){
+ .review-card{padding:24px 20px}
+ .review-text{font-size:16px}
+}

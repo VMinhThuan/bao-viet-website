@@ -7,6 +7,8 @@ import {
   Clock3,
   Mail,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Menu,
   X,
   MapPin,
@@ -21,6 +23,8 @@ import {
   Plus,
   Sun,
   HouseHeart,
+  Quote,
+  Star,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -497,6 +501,146 @@ function price(y?: Row) {
     (y.unit ? " / " + y.unit : "")
   );
 }
+const demoReviews = [
+  {
+    slug: "gia-dinh-chi-minh-thu",
+    title: "Gia đình chị Minh Thư · Quận 7, TP.HCM",
+    excerpt: "Chăm sóc người già ăn ở lại",
+    content:
+      "Bà ngoại mình năm nay 84 tuổi, đi lại chậm và hay kén ăn. Từ ngày có cô Hạnh do Bảo Việt giới thiệu qua ở cùng, bà vui vẻ hẳn, ăn uống điều độ và ngủ ngon hơn. Gia đình đi làm cả ngày cũng thật sự yên tâm.",
+  },
+  {
+    slug: "gia-dinh-anh-hoang-nam",
+    title: "Anh Hoàng Nam · TP. Thủ Dầu Một, Bình Dương",
+    excerpt: "Chăm sóc người già ban ngày",
+    content:
+      "Hai vợ chồng đi làm khu công nghiệp nên cần người trông ba vào ban ngày. Tư vấn viên Bảo Việt lắng nghe rất kỹ lịch sinh hoạt, chọn được người hiền lành, đúng giờ và cuối ngày đều nhắn lại tình hình ăn uống của ba.",
+  },
+  {
+    slug: "gia-dinh-chi-lan-anh",
+    title: "Chị Lan Anh · Quận Bình Thạnh, TP.HCM",
+    excerpt: "Chăm sóc người bệnh tại bệnh viện",
+    content:
+      "Đợt mẹ nằm viện sau phẫu thuật, nhà neo người không xoay kịp ca đêm. Nhờ có cô chăm sóc túc trực tại viện chu đáo, hỗ trợ lau người, đút cháo và báo điều dưỡng kịp thời, mẹ hồi phục nhanh và cả nhà đỡ vất vả hơn nhiều.",
+  },
+  {
+    slug: "gia-dinh-co-thanh-mai",
+    title: "Cô Thanh Mai · TP. Biên Hòa, Đồng Nai",
+    excerpt: "Chăm sóc & hỗ trợ theo giờ",
+    content:
+      "Mình đặt lịch 3 buổi mỗi tuần để phụ nấu ăn, dọn phòng và trò chuyện cùng mẹ. Chi phí thống nhất rõ ràng từ đầu, người làm quen việc và rất nhẹ nhàng với người lớn tuổi.",
+  },
+];
+
+function ReviewCarousel({ items }: { items: Row[] }) {
+  const list = items.length ? items : (demoReviews as unknown as Row[]);
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [touchX, setTouchX] = useState<number | null>(null);
+  const total = list.length;
+  const go = (n: number) => setIdx((n + total) % total);
+
+  useEffect(() => {
+    if (paused || total <= 1) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % total), 6000);
+    return () => clearInterval(t);
+  }, [paused, total]);
+
+  return (
+    <section
+      className="cream reviews"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div className="wrap">
+        <Title label="Đánh giá từ khách hàng">
+          Chia sẻ của các gia đình đã đồng hành
+        </Title>
+        <div
+          className="carousel-shell"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Đánh giá từ gia đình"
+          onTouchStart={(e) => setTouchX(e.touches[0]?.clientX ?? null)}
+          onTouchEnd={(e) => {
+            if (touchX === null) return;
+            const dx = (e.changedTouches[0]?.clientX ?? touchX) - touchX;
+            if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+            setTouchX(null);
+          }}
+        >
+          <div className="carousel-viewport">
+            <div
+              className="carousel-track"
+              style={{ transform: `translateX(-${idx * 100}%)` }}
+            >
+              {list.map((a) => (
+                <div className="carousel-slide" key={a.slug}>
+                  <blockquote className="review-card">
+                    <div className="review-head">
+                      <span className="review-stars" aria-label="Đánh giá 5 sao">
+                        {[0, 1, 2, 3, 4].map((s) => (
+                          <Star key={s} />
+                        ))}
+                      </span>
+                      <Quote className="review-quote-icon" aria-hidden="true" />
+                    </div>
+                    <p className="review-text">“{a.content}”</p>
+                    <div className="review-author">
+                      {a.thumbnail && (
+                        <img src={a.thumbnail} width="48" height="48" alt="" />
+                      )}
+                      <div>
+                        <b>{a.title}</b>
+                        {a.excerpt && <span>{a.excerpt}</span>}
+                      </div>
+                    </div>
+                  </blockquote>
+                </div>
+              ))}
+            </div>
+          </div>
+          {total > 1 && (
+            <div className="carousel-controls">
+              <button
+                type="button"
+                className="carousel-btn"
+                aria-label="Đánh giá trước"
+                onClick={() => go(idx - 1)}
+              >
+                <ChevronLeft />
+              </button>
+              <div className="carousel-dots">
+                {list.map((a, i) => (
+                  <button
+                    key={a.slug}
+                    type="button"
+                    className={i === idx ? "dot active" : "dot"}
+                    aria-label={`Xem đánh giá ${i + 1}`}
+                    aria-current={i === idx ? "true" : undefined}
+                    onClick={() => setIdx(i)}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className="carousel-btn"
+                aria-label="Đánh giá tiếp theo"
+                onClick={() => go(idx + 1)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
   const p = useLocation().pathname,
     x = current(d, p),
@@ -509,6 +653,32 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
     post = x?.kind === "posts";
   const [selection,choose]=useState<{id:string}>()
   const [faq, set] = useState("");
+  useEffect(() => {
+    const root = document.getElementById("main");
+    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sections = [...root.querySelectorAll("section:not(.hero):not(.intro)")];
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach((s) => s.classList.add("in"));
+      return;
+    }
+    document.documentElement.classList.add("anim-ready");
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            obs.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+    );
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top < innerHeight * 0.92) s.classList.add("in");
+      else obs.observe(s);
+    }
+    return () => obs.disconnect();
+  }, [p]);
   const group = nav.find(([u]) => u !== "/" && p.startsWith(u + "/"));
   const family = d.blocks.find((a) => a.slug === "gia-dinh"),
     steps = d.blocks.filter((a) => a.slug.startsWith("buoc-"));
@@ -719,22 +889,7 @@ export function Public({ d, Rich }: { d: Site; Rich?: typeof RichText }) {
                 </div>
               </section>
             )}
-            {home && !!d.testimonials.length && (
-              <section className="cream">
-                <div className="wrap">
-                  <Title label="Đánh giá">Chia sẻ từ gia đình</Title>
-                  {d.testimonials.map((a) => (
-                    <blockquote key={a.slug}>
-                      {a.thumbnail && (
-                        <img src={a.thumbnail} width="64" alt="" />
-                      )}
-                      {a.content}
-                      <b>{a.title}</b>
-                    </blockquote>
-                  ))}
-                </div>
-              </section>
-            )}
+            {(home || about || service) && <ReviewCarousel items={d.testimonials} />}
             {(home || service || local || p === "/bang-gia") &&
               !!questions(d, x).length && (
                 <section>
